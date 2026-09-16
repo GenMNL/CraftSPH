@@ -1,0 +1,63 @@
+# inverse analysis for Taylor-Green vortex with ISPH
+sim_dim: 2
+device: "cuda"
+dtype: "float64"
+backup: false
+
+solver: "./examples/TaylorGreen/inverse/ISPH.py"
+variables: "./examples/TaylorGreen/variables.yaml"
+restart:
+  enabled: false
+  path: null
+
+fixed_time_step: false
+dt: null
+dt_constraints:
+  advection: 0.3
+sound_speed: null
+end_time: 1.0
+save_interval: 0.01
+particle_spacing: 2e-2
+smoothing_length_factor: 1.1
+bucket_spacing_factor: 1.0
+kernel: "quintic"
+operator: "lssph"
+linear_solver: "BiCGSTAB"
+preconditioning: null
+
+# inverse problem
+initial_nu: 1e-3
+gt_nu: 1e-2
+lr: 1e-1
+epoch: 300
+
+objects:
+  - id: 0
+    key: "fluid"
+    path: "./examples/TaylorGreen/2e-2/fluid.h5"
+  - id: 1
+    key: "wall"
+    path: "./examples/TaylorGreen/2e-2/wall.h5"
+  - id: 2
+    key: "VM"
+    path: "./examples/TaylorGreen/2e-2/VM.h5"
+  - id: 3
+    key: "sensor"
+    path: "./examples/TaylorGreen/2e-2/sensor.h5"
+object_sets:
+  all: ["fluid", "wall"]
+
+save_dir: "./../../journal/CraftSPH/TaylorGreen/inverse/ISPH"
+save_objects:
+  - "all"
+save_values:
+  - u
+  - p
+  - u_theoretical
+  - p_theoretical
+save_names:
+  - u
+  - p
+  - u_theoretical
+  - p_theoretical
+out_log: "epoch={current_step:<6} loss={inverse_loss:<10.3e} nu={identified_nu:<10.3e}"

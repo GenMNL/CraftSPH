@@ -1,0 +1,68 @@
+# basic settings
+sim_dim: 3
+device: "cuda"
+dtype: "float64"
+backup: false
+
+# path
+solver: "./examples/DamBreak3D/ISPH.py"
+variables: "./examples/DamBreak3D/variables.yaml"
+restart:
+  enabled: false
+  path: null
+
+# physical properties
+fixed_time_step: true
+dt: 1e-3
+dt_constraints: {}
+sound_speed: null
+end_time: 2.0
+save_interval: 0.01
+particle_spacing: 2.5e-2
+smoothing_length_factor: 1.1
+bucket_spacing_factor: 1.0
+kernel: "cubic"
+operator: "lssph"
+linear_solver: "BiCGSTAB"
+preconditioning: null
+
+# read objects
+objects:
+  - id: 0
+    key: "fluid"
+    path: "./examples/DamBreak3D/2.5e-2/water.h5"
+  - id: 1
+    key: "wall_tank"
+    path: "./examples/DamBreak3D/2.5e-2/wall_tank.h5"
+  - id: 2
+    key: "wall_box"
+    path: "./examples/DamBreak3D/2.5e-2/wall_box.h5"
+  - id: 3
+    key: "VM_tank"
+    path: "./examples/DamBreak3D/2.5e-2/VM_tank.h5"
+  - id: 4
+    key: "VM_box"
+    path: "./examples/DamBreak3D/2.5e-2/VM_box.h5"
+  - id: 5
+    key: "sensor"
+    path: "./examples/DamBreak3D/2.5e-2/sensor.h5"
+object_sets:
+  wall: ["wall_tank", "wall_box"]
+  VM: ["VM_tank", "VM_box"]
+  all: ["fluid", "wall_tank", "wall_box"]
+
+# save settings
+save_dir: "./../../journal/CraftSPH/DamBreak3D/2.5e-2"
+save_objects:
+  - "all"
+save_values:
+  - u
+  - p
+  - rho_SPH
+save_names:
+  - "u"
+  - "p"
+  - "rho_SPH"
+
+# output log format
+out_log: "***END STEP {current_step:<6}*** | time: {total_time:<10.2e} | dt: {dt:<10.2e} || ***INFO OF PPE*** | iter: {PPE_iter:<6} | res: {PPE_res:<10.2e}"

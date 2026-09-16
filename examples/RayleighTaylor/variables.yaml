@@ -1,0 +1,40 @@
+# physical variables
+p:
+  order: 0
+  dtype: float
+u:
+  order: 1
+  dtype: float
+u_ast:
+  order: 1
+  dtype: float
+
+# physical characteristics
+rho:
+  order: 0
+  dtype: float
+m:
+  order: 0
+  dtype: float
+nu:
+  order: 0
+  dtype: float
+mu:
+  order: 0
+  dtype: float
+rho_inverse:
+  order: 0
+  dtype: float
+
+# stabilization and boundary condtions
+dist_wall:
+  order: 0
+  dtype: float
+
+# force
+force_viscosity:
+  order: 1
+  dtype: float
+force_pressure:
+  order: 1
+  dtype: float

@@ -1,0 +1,69 @@
+# bacic settings
+sim_dim: 2
+device: "cuda"
+dtype: "float64"
+backup: false
+
+# path
+solver: "./examples/RayleighTaylor/ISPH.py"
+variables: "./examples/RayleighTaylor/variables.yaml"
+restart:
+  enabled: false
+  path: null
+
+# physical properties
+fixed_time_step: true
+dt: 5e-4
+dt_constraints: {}
+sound_speed: null
+end_time: 2.0
+save_interval: 0.02
+particle_spacing: 0.02
+smoothing_length_factor: 1.1
+bucket_spacing_factor: 1.0
+kernel: "quintic"
+operator: "lssph"
+linear_solver: "BiCGSTAB"
+preconditioning: null
+
+# read objects
+objects:
+  - id: 0
+    key: "heavy"
+    path: "./examples/RayleighTaylor/2e-2/heavy.h5"
+  - id: 1
+    key: "light"
+    path: "./examples/RayleighTaylor/2e-2/light.h5"
+  - id: 0
+    key: "wall_h"
+    path: "./examples/RayleighTaylor/2e-2/wall_heavy.h5"
+  - id: 1
+    key: "wall_l"
+    path: "./examples/RayleighTaylor/2e-2/wall_light.h5"
+  - id: 5
+    key: "VM_h"
+    path: "./examples/RayleighTaylor/2e-2/VM_heavy.h5"
+  - id: 6
+    key: "VM_l"
+    path: "./examples/RayleighTaylor/2e-2/VM_light.h5"
+object_sets:
+  fluid: ["heavy", "light"]
+  wall: ["wall_h", "wall_l"]
+  all: ["heavy", "light", "wall_h", "wall_l"]
+  VM: ["VM_h", "VM_l"]
+
+# save settings
+save_dir: "./../../journal/CraftSPH/RayleighTaylor/2e-2"
+save_objects:
+  - "fluid"
+save_values:
+  - u
+  - p
+  - rho
+save_names:
+  - "u"
+  - "p"
+  - "rho"
+
+# output log format
+out_log: "***END STEP {current_step:<6}*** | time: {total_time:<10.2e} | dt: {dt:<10.2e} || ***INFO OF PPE*** | iter: {PPE_iter:<6} | res: {PPE_res:<10.2e}"

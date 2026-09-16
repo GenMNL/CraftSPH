@@ -1,0 +1,65 @@
+# inverse analysis for lid-driven cavity with WCSPH
+sim_dim: 2
+device: "cuda"
+dtype: "float64"
+backup: false
+
+solver: "./examples/Cavity/inverse/WCSPH.py"
+variables: "./examples/Cavity/variables.yaml"
+restart:
+  enabled: false
+  path: null
+
+fixed_time_step: false
+dt: null
+dt_constraints:
+  acoustic: 0.3
+sound_speed: 32.0
+end_time: 30.0
+save_interval: 0.1
+particle_spacing: 1e-2
+smoothing_length_factor: 1.1
+bucket_spacing_factor: 1.0
+kernel: "quintic"
+operator: "lssph"
+linear_solver: null
+preconditioning: null
+
+# inverse problem
+target_Re: 3200
+cavity_length: 1.0
+initial_lid_velocity: 0.0
+lr: 1e-2
+optimization_interval: 1e-2
+lid_y: 1.0
+vertical_centerline_path: "./examples/Cavity/inverse/cavity_x_velocity_vertical_centerline.csv"
+horizontal_centerline_path: "./examples/Cavity/inverse/cavity_y_velocity_horizontal_centerline.csv"
+
+objects:
+  - id: 0
+    key: "fluid"
+    path: "./examples/Cavity/1e-2/water.h5"
+  - id: 1
+    key: "wall"
+    path: "./examples/Cavity/1e-2/wall.h5"
+  - id: 2
+    key: "VM"
+    path: "./examples/Cavity/1e-2/VM.h5"
+  - id: 3
+    key: "sensor"
+    path: "./examples/Cavity/1e-2/sensor.h5"
+object_sets:
+  all: ["fluid", "wall"]
+
+save_dir: "./../../journal/CraftSPH/Cavity/inverse/WCSPH_Re3200_1e-2"
+save_objects:
+  - "all"
+save_values:
+  - u
+  - p
+  - rho_SPH
+save_names:
+  - u
+  - p
+  - rho_SPH
+out_log: "step={current_step:<6} time={total_time:<10.3e} dt={dt:<10.3e} loss={inverse_loss:<10.3e} Re={identified_Re:<10.3e}"

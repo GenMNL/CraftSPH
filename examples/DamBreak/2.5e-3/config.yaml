@@ -1,0 +1,57 @@
+# basic settings
+sim_dim: 2
+device: "cuda"
+dtype: "float64"
+backup: false
+
+# path
+solver: "./examples/DamBreak/ISPH.py"
+variables: "./examples/DamBreak/variables.yaml"
+restart:
+  enabled: false
+  path: null
+
+# physical properties
+fixed_time_step: true
+dt: 1.25e-4
+dt_constraints: {}
+sound_speed: null
+end_time: 2.0
+save_interval: 0.008
+particle_spacing: 2.5e-3
+smoothing_length_factor: 1.1
+bucket_spacing_factor: 2.0
+kernel: "cubic"
+operator: "lssph"
+linear_solver: "BiCGSTAB"
+preconditioning: null
+
+# read objects
+objects:
+  - id: 0
+    key: "fluid"
+    path: "./examples/DamBreak/2.5e-3/water.h5"
+  - id: 1
+    key: "wall"
+    path: "./examples/DamBreak/2.5e-3/wall.h5"
+  - id: 2
+    key: "VM"
+    path: "./examples/DamBreak/2.5e-3/VM.h5"
+object_sets:
+  all: ["fluid", "wall"]
+
+# save settings
+save_dir: "./../../journal/CraftSPH/DamBreak/2.5e-3"
+save_objects:
+  - "all"
+save_values:
+  - u
+  - p
+  - rho_SPH
+save_names:
+  - "u"
+  - "p"
+  - "rho_SPH"
+
+# output log format
+out_log: "***END STEP {current_step:<6}*** | time: {total_time:<10.2e} | dt: {dt:<10.2e} || ***INFO OF PPE*** | iter: {PPE_iter:<6} | res: {PPE_res:<10.2e}"
