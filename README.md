@@ -1,5 +1,8 @@
 # CraftSPH
 
+[![Version](https://img.shields.io/badge/version-0.2.0-blue)](pyproject.toml)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 CraftSPH is a high-accuracy, composable, and differentiable Smoothed Particle Hydrodynamics (SPH) framework implemented in PyTorch. Rather than prescribing fixed governing equations or a fixed time-integration scheme, it provides independent numerical modules that users combine into a solver for conventional simulation, inverse analysis, or integration with deep learning models.
 
 ## Features
@@ -33,24 +36,28 @@ Exact versions of the remaining dependencies are not pinned. CraftSPH is current
 
 ## Quick Start
 
-A simulation is started by passing a configuration file under `examples/` to `run.py`. Replace `XX` with the path to the desired problem setting.
+A simulation is started by passing a configuration file under `examples/` to `run.py`. For example:
 
 ```bash
-python run.py examples/XX/config.yaml
+python run.py examples/Poiseuille/ISPH.yaml
 ```
 
-For example, the DamBreak case at resolution `1e-2` is started with:
+For example, run the 2D DamBreak case with either solver:
 
 ```bash
-python run.py examples/DamBreak/1e-2/config.yaml
+python run.py examples/DamBreak/ISPH.yaml
+python run.py examples/DamBreak/WCSPH.yaml
 ```
+
+Set `resolution` at the top of the selected configuration to choose the particle spacing. The ISPH configuration supports four spacings; the WCSPH validation uses `1.25e-3`.
 
 Run the command from a directory that matches the relative paths in the configuration. Before running, set `device` and `save_dir` for the local environment.
 
-When CraftSPH is included as a submodule, the runner can be called directly from the parent project.
+When CraftSPH is included as a submodule, run it from the CraftSPH directory so that the relative paths in the configuration resolve correctly.
 
 ```bash
-python path/to/CraftSPH/run.py XX/config.yaml
+cd path/to/CraftSPH
+python run.py examples/Poiseuille/ISPH.yaml
 ```
 
 ## Documentation

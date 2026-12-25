@@ -5,20 +5,20 @@ dtype: "float64"
 backup: false
 
 # path
-solver: "./examples/StandingWave/ISPH.py"
-variables: "./examples/StandingWave/variables.yaml"
+solver: "./examples/Sloshing/ISPH.py"
+variables: "./examples/Sloshing/variables.yaml"
 restart:
   enabled: false
   path: null
 
 # physical properties
 fixed_time_step: true
-dt: 0.002
+dt: 0.0004
 dt_constraints: {}
 sound_speed: null
-end_time: 5.64
-save_interval: 0.02
-particle_spacing: 2e-2
+end_time: 40.0
+save_interval: 0.04
+particle_spacing: 0.004
 smoothing_length_factor: 1.1
 bucket_spacing_factor: 2.0
 kernel: "quintic"
@@ -26,22 +26,26 @@ operator: "csph"
 linear_solver: "BiCGSTAB"
 preconditioning: null
 
+# params for sloshing
+A: 0.05
+T: 1.5
+
 # read objects
 objects:
   - id: 0
     key: "fluid"
-    path: "./examples/StandingWave/2e-2/fluid.h5"
+    path: "./examples/Sloshing/4e-3/fluid.h5"
   - id: 1
     key: "wall"
-    path: "./examples/StandingWave/2e-2/wall.h5"
+    path: "./examples/Sloshing/4e-3/wall.h5"
   - id: 2
     key: "VM"
-    path: "./examples/StandingWave/2e-2/VM.h5"
+    path: "./examples/Sloshing/4e-3/VM.h5"
 object_sets:
   all: ["fluid", "wall"]
 
 # save settings
-save_dir: "./../../journal/CraftSPH/StandingWave/2e-2"
+save_dir: "./result/Sloshing/ISPH"
 save_objects:
   - "fluid"
 save_values:

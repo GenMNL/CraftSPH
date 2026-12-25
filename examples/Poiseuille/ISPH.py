@@ -54,10 +54,17 @@ class Solver():
         # particle shifting
         NeighborSearch.update_bucket(self.particle)
         NeighborSearch.update_neighbor(self.particle, source="fluid", target="all")
+        if self.particle.operator == "classical_sph":
+            NeighborSearch.update_neighbor(self.particle, source="VM", target="fluid")
+            self.BC.reset_information("VM2fluid")
         func_op_shift = FunctionsAndOperators(self.particle, x2y="fluid2all", density="rho", mass="m")
         delta_r_ops = func_op_shift.optimized_particle_shifting()
         self.particle.xyz.fluid = self.particle.xyz.fluid + delta_r_ops
         func_op_shift.advect_fields_by_particle_shifting(delta_r_ops, ["u", "p"])
+
+        # preventing wall passing after particle movement and shifting
+        if self.particle.operator == "classical_sph":
+            self.BC.preventing_boundary_penetration("u", "normal_vector")
 
         # open boundary particle update
         BoundaryConditions.inlet(self.particle, inlet="inlet", target="fluid", inlet_surface=self.inlet_surface, direction=[1.0, 0.0])
@@ -107,6 +114,8 @@ class Solver():
         # solve pressure Poisson equation
         self.particle.p.fluid = self.func_op.solve_linear_equation(A_matrix, b_vector)
         self.particle.p.fluid = self.func_op.shift_field_to_reference("p", 0.0)
+        if self.particle.operator == "classical_sph":
+            self.particle.p.fluid = torch.clamp(self.particle.p.fluid, min=0.0)
 
     def correction_step(self):
         # apply wall B.C.

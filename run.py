@@ -36,7 +36,7 @@ def main(cfg_path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("config", type=str, help="Path to config file (e.g. examples/Problem/config.yaml)")
+    parser.add_argument("config", type=str, help="Path to config file (e.g. examples/Poiseuille/ISPH.yaml)")
     args = parser.parse_args()
 
     main(args.config)

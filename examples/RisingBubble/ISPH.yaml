@@ -1,3 +1,11 @@
+resolution: "5e-3"
+
+# Fixed time steps by particle spacing
+dt_by_spacing:
+  "5e-3": 5e-4
+  "1e-2": 1e-3
+  "2e-2": 2e-3
+
 # basic settings
 sim_dim: 2
 device: "cuda"
@@ -13,12 +21,12 @@ restart:
 
 # physical properties
 fixed_time_step: true
-dt: 5e-4
+dt: ${dt_by_spacing[${resolution}]}
 dt_constraints: {}
 sound_speed: null
 end_time: 3.0
 save_interval: 0.03
-particle_spacing: 0.005
+particle_spacing: ${oc.decode:${resolution}}
 smoothing_length_factor: 1.1
 bucket_spacing_factor: 1.0
 kernel: "quintic"
@@ -33,22 +41,22 @@ surface_tension: 24.5
 objects:
   - id: 0
     key: "outer"
-    path: "./examples/RisingBubble/case1_5e-3/outer.h5"
+    path: "./examples/RisingBubble/case1_${resolution}/outer.h5"
   - id: 1
     key: "bubble"
-    path: "./examples/RisingBubble/case1_5e-3/bubble.h5"
+    path: "./examples/RisingBubble/case1_${resolution}/bubble.h5"
   - id: 2
     key: "wall_side"
-    path: "./examples/RisingBubble/case1_5e-3/wall_side.h5"
+    path: "./examples/RisingBubble/case1_${resolution}/wall_side.h5"
   - id: 3
     key: "wall_top_bottom"
-    path: "./examples/RisingBubble/case1_5e-3/wall_top_bottom.h5"
+    path: "./examples/RisingBubble/case1_${resolution}/wall_top_bottom.h5"
   - id: 4
     key: "VM_side"
-    path: "./examples/RisingBubble/case1_5e-3/VM_side.h5"
+    path: "./examples/RisingBubble/case1_${resolution}/VM_side.h5"
   - id: 5
     key: "VM_top_bottom"
-    path: "./examples/RisingBubble/case1_5e-3/VM_top_bottom.h5"
+    path: "./examples/RisingBubble/case1_${resolution}/VM_top_bottom.h5"
 object_sets:
   fluid: ["outer", "bubble"]
   wall: ["wall_side", "wall_top_bottom"]
@@ -57,7 +65,7 @@ object_sets:
   outer_ops_target: ["outer", "wall_side", "wall_top_bottom"]
 
 # save settings
-save_dir: "./../../journal/CraftSPH/RisingBubble/5e-3"
+save_dir: "./result/RisingBubble/ISPH/${resolution}"
 save_objects:
   - "fluid"
 save_values:

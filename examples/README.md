@@ -6,10 +6,10 @@ The `examples` directory contains solvers assembled from the reusable CraftSPH m
 
 ## Running a Case
 
-Pass a configuration file to the runner from the repository root.
+Pass a configuration file to the runner from the repository root. For example:
 
 ```bash
-python run.py XX/config.yaml
+python run.py examples/Poiseuille/ISPH.yaml
 ```
 
 `run.py` loads the configuration, reads the particle data, imports the configured solver module, and repeatedly calls `Solver.step()` until `end_time` is reached.

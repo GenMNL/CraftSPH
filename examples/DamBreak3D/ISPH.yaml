@@ -1,3 +1,5 @@
+resolution: "2e-2"
+
 # basic settings
 sim_dim: 3
 device: "cuda"
@@ -18,7 +20,7 @@ dt_constraints: {}
 sound_speed: null
 end_time: 2.0
 save_interval: 0.01
-particle_spacing: 2.5e-2
+particle_spacing: ${oc.decode:${resolution}}
 smoothing_length_factor: 1.1
 bucket_spacing_factor: 1.0
 kernel: "cubic"
@@ -30,29 +32,29 @@ preconditioning: null
 objects:
   - id: 0
     key: "fluid"
-    path: "./examples/DamBreak3D/2.5e-2/water.h5"
+    path: "./examples/DamBreak3D/${resolution}/water.h5"
   - id: 1
     key: "wall_tank"
-    path: "./examples/DamBreak3D/2.5e-2/wall_tank.h5"
+    path: "./examples/DamBreak3D/${resolution}/wall_tank.h5"
   - id: 2
     key: "wall_box"
-    path: "./examples/DamBreak3D/2.5e-2/wall_box.h5"
+    path: "./examples/DamBreak3D/${resolution}/wall_box.h5"
   - id: 3
     key: "VM_tank"
-    path: "./examples/DamBreak3D/2.5e-2/VM_tank.h5"
+    path: "./examples/DamBreak3D/${resolution}/VM_tank.h5"
   - id: 4
     key: "VM_box"
-    path: "./examples/DamBreak3D/2.5e-2/VM_box.h5"
+    path: "./examples/DamBreak3D/${resolution}/VM_box.h5"
   - id: 5
     key: "sensor"
-    path: "./examples/DamBreak3D/2.5e-2/sensor.h5"
+    path: "./examples/DamBreak3D/${resolution}/sensor.h5"
 object_sets:
   wall: ["wall_tank", "wall_box"]
   VM: ["VM_tank", "VM_box"]
   all: ["fluid", "wall_tank", "wall_box"]
 
 # save settings
-save_dir: "./../../journal/CraftSPH/DamBreak3D/2.5e-2"
+save_dir: "./result/DamBreak3D/ISPH/${resolution}"
 save_objects:
   - "all"
 save_values:

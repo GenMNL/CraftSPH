@@ -47,7 +47,7 @@ objects:
 object_sets:
   all: ["fluid", "wall"]
 
-save_dir: "./../../journal/CraftSPH/TaylorGreen/inverse/WCSPH"
+save_dir: "./result/TaylorGreen/WCSPH"
 save_objects:
   - "all"
 save_values:

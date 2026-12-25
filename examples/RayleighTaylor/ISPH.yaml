@@ -53,7 +53,7 @@ object_sets:
   VM: ["VM_h", "VM_l"]
 
 # save settings
-save_dir: "./../../journal/CraftSPH/RayleighTaylor/2e-2"
+save_dir: "./result/RayleighTaylor/ISPH"
 save_objects:
   - "fluid"
 save_values:
